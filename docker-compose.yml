@@ -1,0 +1,11 @@
+services:
+  yukhub-ui:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        # Backend API URL baked into the JS bundle at build time
+        VITE_API_URL: http://localhost:8000
+    ports:
+      - "3000:80"
+    restart: unless-stopped
